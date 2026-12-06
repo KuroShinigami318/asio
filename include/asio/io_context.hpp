@@ -18,7 +18,7 @@
 #include "asio/detail/config.hpp"
 #include <cstddef>
 #include <stdexcept>
-#include <typeinfo>
+#include <ecore/rtti.h>
 #include "asio/async_result.hpp"
 #include "asio/detail/chrono.hpp"
 #include "asio/detail/concurrency_hint.hpp"

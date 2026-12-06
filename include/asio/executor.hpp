@@ -20,7 +20,7 @@
 #if !defined(ASIO_NO_TS_EXECUTORS)
 
 #include <new>
-#include <typeinfo>
+#include <ecore/rtti.h>
 #include "asio/detail/cstddef.hpp"
 #include "asio/detail/executor_function.hpp"
 #include "asio/detail/memory.hpp"
@@ -226,9 +226,9 @@ public:
    * otherwise, <tt>typeid(void)</tt>.
    */
 #if !defined(ASIO_NO_TYPEID) || defined(GENERATING_DOCUMENTATION)
-  const std::type_info& target_type() const noexcept
+  const ecore::type_info& target_type() const noexcept
   {
-    return impl_ ? impl_->target_type() : typeid(void);
+    return impl_ ? impl_->target_type() : ecore::type_id<void>();
   }
 #else // !defined(ASIO_NO_TYPEID) || defined(GENERATING_DOCUMENTATION)
   const void* target_type() const noexcept
@@ -277,7 +277,7 @@ private:
   template <typename, typename> class impl;
 
 #if !defined(ASIO_NO_TYPEID)
-  typedef const std::type_info& type_id_result_type;
+  typedef const ecore::type_info& type_id_result_type;
 #else // !defined(ASIO_NO_TYPEID)
   typedef const void* type_id_result_type;
 #endif // !defined(ASIO_NO_TYPEID)
@@ -286,7 +286,7 @@ private:
   static type_id_result_type type_id()
   {
 #if !defined(ASIO_NO_TYPEID)
-    return typeid(T);
+    return ecore::type_id<T>();
 #else // !defined(ASIO_NO_TYPEID)
     static int unique_id;
     return &unique_id;

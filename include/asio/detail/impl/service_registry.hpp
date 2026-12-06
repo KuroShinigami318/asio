@@ -78,7 +78,7 @@ template <typename Service>
 void service_registry::init_key(execution_context::service::key& key,
     enable_if_t<is_base_of<typename Service::key_type, Service>::value>*)
 {
-  key.type_info_ = &typeid(typeid_wrapper<Service>);
+  key.type_info_ = &ecore::type_id<typeid_wrapper<Service>>();
   key.id_ = 0;
 }
 
@@ -86,7 +86,7 @@ template <typename Service>
 void service_registry::init_key_from_id(execution_context::service::key& key,
     const service_id<Service>& /*id*/)
 {
-  key.type_info_ = &typeid(typeid_wrapper<Service>);
+  key.type_info_ = &ecore::type_id<typeid_wrapper<Service>>();
   key.id_ = 0;
 }
 #endif // !defined(ASIO_NO_TYPEID)

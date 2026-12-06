@@ -18,7 +18,7 @@
 #include "asio/detail/config.hpp"
 #include <cstddef>
 #include <stdexcept>
-#include <typeinfo>
+#include <ecore/rtti.h>
 #include "asio/detail/memory.hpp"
 #include "asio/detail/noncopyable.hpp"
 
@@ -503,7 +503,7 @@ private:
   struct key
   {
     key() : type_info_(0), id_(0) {}
-    const std::type_info* type_info_;
+    const ecore::type_info* type_info_;
     const execution_context::id* id_;
   } key_;
 

@@ -17,7 +17,7 @@
 
 #include "asio/detail/config.hpp"
 #include <new>
-#include <typeinfo>
+#include <ecore/rtti.h>
 #include "asio/detail/assert.hpp"
 #include "asio/detail/atomic_count.hpp"
 #include "asio/detail/cstddef.hpp"
@@ -161,7 +161,7 @@ public:
   explicit operator bool() const noexcept;
 
   /// Get the type of the target executor.
-  const type_info& target_type() const noexcept;
+  const ecore::type_info& target_type() const noexcept;
 
   /// Get a pointer to the target executor.
   template <typename Executor> Executor* target() noexcept;
@@ -705,9 +705,9 @@ public:
   }
 
 #if !defined(ASIO_NO_TYPEID)
-  const std::type_info& target_type() const
+  const ecore::type_info& target_type() const
   {
-    return target_ ? target_fns_->target_type() : typeid(void);
+    return target_ ? target_fns_->target_type() : ecore::type_id<void>();
   }
 #else // !defined(ASIO_NO_TYPEID)
   const void* target_type() const
@@ -857,7 +857,7 @@ protected:
   struct target_fns
   {
 #if !defined(ASIO_NO_TYPEID)
-    const std::type_info& (*target_type)();
+    const ecore::type_info& (*target_type)();
 #else // !defined(ASIO_NO_TYPEID)
     const void* (*target_type)();
 #endif // !defined(ASIO_NO_TYPEID)
@@ -868,9 +868,9 @@ protected:
 
 #if !defined(ASIO_NO_TYPEID)
   template <typename Ex>
-  static const std::type_info& target_type_ex()
+  static const ecore::type_info& target_type_ex()
   {
-    return typeid(Ex);
+    return ecore::type_id<Ex>();
   }
 #else // !defined(ASIO_NO_TYPEID)
   template <typename Ex>
